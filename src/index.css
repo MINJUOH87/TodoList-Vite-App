@@ -4,3 +4,29 @@ body {
   font-family: sans-serif;
   background: #f9f9f9;
 }
+
+/* fetchAllTodos 의 pending/rejected 상태 표시 */
+.todo-status {
+  padding: 16px;
+  text-align: center;
+  color: #888;
+}
+
+.todo-error {
+  color: #d33;
+}
+
+.todo-retry {
+  margin-top: 8px;
+  padding: 6px 16px;
+  border: 1px solid #d33;
+  border-radius: 4px;
+  background: #fff;
+  color: #d33;
+  cursor: pointer;
+}
+
+.todo-retry:hover {
+  background: #d33;
+  color: #fff;
+}
