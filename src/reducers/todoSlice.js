@@ -48,7 +48,9 @@ const initialState = {
             text: '',
             checked: false,
         }
-    ]
+    ],
+    loading: false, // fetchAllTodos 진행 중 여부 (pending)
+    error: null     // fetchAllTodos 실패 시 에러 메시지 (rejected)
 };
 
 /*
@@ -68,8 +70,19 @@ const todosSlice = createSlice({
     // extraReducer에 비동기 함수의 pending, fulfilled, rejected를 처리할 내용을 넣어준다!
     extraReducers:(builder) => {
         builder
+            // 요청 시작: 로딩 표시 ON, 이전 에러 초기화
+            .addCase(fetchAllTodos.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
             .addCase(fetchAllTodos.fulfilled , (state, action) => {
+                state.loading = false;
                 state.todos = action.payload;
+            })
+            // 요청 실패: 로딩 표시 OFF, 에러 메시지 저장
+            .addCase(fetchAllTodos.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.error.message;
             })
             .addCase(removeTodo.fulfilled, (state, action) => {
                 state.todos = action.payload;

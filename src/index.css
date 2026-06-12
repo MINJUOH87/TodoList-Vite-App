@@ -4,3 +4,14 @@ body {
   font-family: sans-serif;
   background: #f9f9f9;
 }
+
+/* fetchAllTodos 의 pending/rejected 상태 표시 */
+.todo-status {
+  padding: 16px;
+  text-align: center;
+  color: #888;
+}
+
+.todo-error {
+  color: #d33;
+}
