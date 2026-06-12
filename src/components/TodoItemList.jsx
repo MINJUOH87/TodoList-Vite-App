@@ -32,11 +32,17 @@ class TodoItemList extends Component {
         if (loading) {
             return <div className="todo-status">불러오는 중...</div>;
         }
-        // rejected: 불러오기 실패
+        // rejected: 불러오기 실패 (재시도 버튼 제공)
         if (error) {
             return (
                 <div className="todo-status todo-error">
-                    목록을 불러오지 못했습니다: {error}
+                    <div>목록을 불러오지 못했습니다: {error}</div>
+                    <button
+                        className="todo-retry"
+                        onClick={() => this.props.fetchAll()}
+                    >
+                        다시 시도
+                    </button>
                 </div>
             );
         }
